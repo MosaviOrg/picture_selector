@@ -1,0 +1,49 @@
+apply plugin: 'com.android.library'
+
+android {
+    namespace "com.yalantis.ucrop"
+    compileSdkVersion 35
+
+    defaultConfig {
+        minSdkVersion 26
+        targetSdkVersion 35
+        vectorDrawables.useSupportLibrary = true
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    lint {
+        abortOnError false
+    }
+
+    resourcePrefix 'ucrop_'
+
+}
+
+ext {
+    PUBLISH_ARTIFACT_ID = "ucrop"
+}
+
+apply from: '../publish.gradle'
+
+dependencies {
+    implementation "androidx.activity:activity:${cfgs.activity_version}"
+    implementation "androidx.appcompat:appcompat:${cfgs.version_appcompat}"
+    implementation "androidx.exifinterface:exifinterface:${cfgs.exifinterface_version}"
+    implementation "androidx.transition:transition:${cfgs.transition}"
+    implementation "com.squareup.okhttp3:okhttp:${cfgs.okhttp}"
+    implementation "androidx.recyclerview:recyclerview:${cfgs.version_recyclerview}"
+    implementation "com.google.code.gson:gson:${cfgs.gson}"
+}

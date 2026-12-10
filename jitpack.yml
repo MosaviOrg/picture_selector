@@ -1,0 +1,4 @@
+jdk:
+  - openjdk17
+install:
+  - ./gradlew :selector:publishToMavenLocal :ucrop:publishToMavenLocal :compress:publishToMavenLocal

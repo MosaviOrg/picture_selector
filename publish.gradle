@@ -1,0 +1,53 @@
+apply plugin: 'maven-publish'
+
+// Publishes the library modules through JitPack (https://jitpack.io/#MosaviOrg/picture_selector).
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withInputStream { localProperties.load(it) }
+}
+
+
+def fallbackVersion = cfgs.versionName.startsWith('v') ? cfgs.versionName.substring(1) : cfgs.versionName
+def projectGroupId = 'com.github.MosaviOrg.picture_selector'
+def projectArtifactId = PUBLISH_ARTIFACT_ID
+// JitPack provides the tag as VERSION.
+def projectVersionName = System.getenv('VERSION') ?: localProperties.getProperty('version') ?: fallbackVersion
+
+// Required by AGP 8 so that `components.release` exists for publishing.
+android {
+    publishing {
+        singleVariant('release') {
+            withSourcesJar()
+            withJavadocJar()
+        }
+    }
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {
+                groupId = projectGroupId
+                artifactId = projectArtifactId
+                version = projectVersionName
+
+                from components.release
+
+                pom {
+                    name = projectArtifactId
+                    description = 'PictureSelector library (Mosavi customized fork)'
+                    url = 'https://github.com/MosaviOrg/picture_selector'
+                    licenses {
+                        license {
+                            name = 'The Apache License, Version 2.0'
+                            url = 'http://www.apache.org/licenses/LICENSE-2.0.txt'
+                        }
+                    }
+                }
+            }
+        }
+
+    }
+}
