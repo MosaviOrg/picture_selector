@@ -1,0 +1,60 @@
+MODIFICATIONS
+=============
+
+This repository (MosaviOrg/picture_selector) is a modified version of
+PictureSelector by LuckSiege (https://github.com/LuckSiege/PictureSelector),
+licensed under the Apache License, Version 2.0 (see LICENSE).
+
+As required by section 4(b) of the Apache License, Version 2.0, this file
+states which files were changed. Modifications by Mosavi, 2026.
+
+Base: upstream tag v3.11.2 (https://github.com/LuckSiege/PictureSelector/tree/v3.11.2).
+The list below is the result of `git diff --name-status v3.11.2 HEAD`
+(M = modified, A = added by Mosavi). Files not listed are unchanged from
+upstream v3.11.2. The bundled uCrop (com.yalantis.ucrop, by Yalantis) and
+Luban (top.zibin.luban, by Curzibn) sources are covered by the same list.
+
+Build and publishing
+--------------------
+M  build.gradle                                  Android Gradle Plugin 8.13.2 and Kotlin 2.2.20; Gradle plugin portal instead of the extra Google Maven entry.
+M  config.gradle                                 androidx.activity version raised to 1.9.0.
+M  gradle.properties                             Daemon heap setting; keep transitive R classes and non-final resource IDs for AGP 8.
+M  gradle/wrapper/gradle-wrapper.properties      Gradle 8.13.
+M  publish.gradle                                Replaced Sonatype publishing with a JitPack maven-publish setup (group com.github.MosaviOrg.picture_selector, Apache-2.0 license in the POM).
+A  jitpack.yml                                   JitPack build: JDK 17, publishes selector, ucrop and compress.
+M  app/build.gradle                              Demo app: namespace, compileSdk/targetSdk 35, minSdk 26, lint block and Kotlin JVM target for AGP 8.
+M  camerax/build.gradle                          Namespace, compileSdk/targetSdk 35, minSdk 26, BuildConfig enabled.
+M  compress/build.gradle                         Namespace, compileSdk/targetSdk 35, minSdk 26, removed Bintray plugin, added androidx.exifinterface.
+M  ijkplayer-java/build.gradle                   Namespace, compileSdk/targetSdk 35, minSdk 26, Java 8 source level, lint block for AGP 8.
+M  selector/build.gradle                         Namespace, compileSdk/targetSdk 35, minSdk 26, BuildConfig enabled, lint block for AGP 8.
+M  ucrop/build.gradle                            Namespace, compileSdk/targetSdk 35, minSdk 26, BuildConfig enabled, Java 8, added androidx.activity.
+
+Android manifests (package attribute moved to the Gradle namespace for AGP 8)
+-----------------------------------------------------------------------------
+M  app/src/main/AndroidManifest.xml
+M  camerax/src/main/AndroidManifest.xml
+M  compress/src/main/AndroidManifest.xml
+M  ijkplayer-java/src/main/AndroidManifest.xml   Also removed the obsolete uses-sdk element.
+M  selector/src/main/AndroidManifest.xml         Also removed the fixed activity theme so the host app's theme applies.
+M  ucrop/src/main/AndroidManifest.xml            Also removed the fixed UCropActivity theme so the host app's theme applies.
+
+Library source
+--------------
+M  selector/src/main/java/com/luck/picture/lib/PictureSelectorPreviewFragment.java       Null/attach check before updating the bottom bar; optional finishing of the host activity when leaving external preview.
+M  selector/src/main/java/com/luck/picture/lib/basic/PictureCommonFragment.java          Camera capture uses MediaStoreUtils.createCameraOutImageUri2.
+M  selector/src/main/java/com/luck/picture/lib/basic/PictureSelectorSupporterActivity.java  Edge-to-edge layout with system bar insets and light status bar icons.
+M  selector/src/main/java/com/luck/picture/lib/config/SelectorConfig.java               New opt-in flag isExternalPreviewFinishHost (default false).
+A  selector/src/main/java/com/luck/picture/lib/immersive/StatusBarUtil.java              New status bar helper used by the edge-to-edge change.
+M  selector/src/main/java/com/luck/picture/lib/utils/MediaStoreUtils.java               New createCameraOutImageUri2 with a FileProvider fallback when the MediaStore insert fails.
+M  selector/src/main/res/layout/ps_activity_container.xml                              Removed fitsSystemWindows (insets handled in code).
+M  compress/src/main/java/top/zibin/luban/Checker.java                                 New getRotateDegree reading EXIF orientation for non-JPEG images such as HEIF/HEIC.
+M  compress/src/main/java/top/zibin/luban/Engine.java                                  Rotation uses Checker.getRotateDegree for all formats.
+M  ucrop/src/main/java/com/yalantis/ucrop/UCropActivity.java                           Edge-to-edge layout with system bar insets.
+M  ucrop/src/main/java/com/yalantis/ucrop/util/BitmapLoadUtils.java                    EXIF orientation fallback via androidx ExifInterface for HEIF/HEIC.
+M  ucrop/src/main/res/layout/ucrop_activity_photobox.xml                               Removed fitsSystemWindows and the fixed toolbar title style.
+
+Demo app source
+---------------
+M  app/src/main/java/com/luck/pictureselector/IjkPlayerEngine.java     Whole file commented out (ijkplayer demo engine disabled).
+M  app/src/main/java/com/luck/pictureselector/IjkPlayerView.java       Whole file commented out (ijkplayer demo engine disabled).
+M  app/src/main/java/com/luck/pictureselector/MainActivity.java        Use of IjkPlayerEngine commented out.
